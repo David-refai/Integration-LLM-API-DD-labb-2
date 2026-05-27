@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Reseassistent</title>
+    <!-- Modern font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements for Glassmorphism effect -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container glass-panel">
+        <header>
+            <h1><i class="fa-solid fa-plane-departure"></i> Smart Reseassistent</h1>
+            <p>Hitta de bästa aktiviteterna baserat på vädret!</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <form id="search-form">
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="city-input" placeholder="Ange en stad (t.ex. Stockholm)..." required autocomplete="off">
+                        <button type="submit" id="search-btn">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span class="btn-text">Sök</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Loding spinner -->
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Hämtar väder och letar aktiviteter...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="hidden">
+                <div class="weather-card glass-panel-inner">
+                    <div class="weather-icon">
+                        <i class="fa-solid fa-cloud-sun" id="weather-icon-display"></i>
+                    </div>
+                    <div class="weather-info">
+                        <h2>Vädret i <span id="result-city">Stad</span></h2>
+                        <p class="temperature"><span id="result-temp">0</span>°C</p>
+                        <p class="condition" id="result-desc">Beskrivning</p>
+                    </div>
+                </div>
+
+                <div class="activities-container">
+                    <h3>Rekommenderade Aktiviteter</h3>
+                    <div id="activities-list" class="activities-grid">
+                        <!-- Activity cards will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
