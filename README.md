@@ -24,10 +24,13 @@ Klienter kommunicerar med systemet via en enda, ren GET-endpoint:
 
 Tjänsten returnerar Data Transfer Objects (DTO:er) vilket frikopplar den interna modellen och klienterna från de strukturer som returneras av de externa API:erna.
 
-### 2. Externa API-Integrationer
-Tjänsten förlitar sig på två externa API:er:
-*   **Väder-API (Sekundär):** Hämtas först för att avgöra kontext (t.ex. om det regnar eller är soligt). Använder API-nyckel via Query Parameter.
-*   **Aktivitets-API (Primär):** Hämtar intressepunkter baserat på staden och det aktuella vädret (t.ex. "museum" om det regnar, "park" om det är soligt). Använder säkrare Bearer Token i Authorization-headern.
+### 2. Externa API-Integrationer & Reaktiv Geocoding
+Tjänsten förlitar sig på två externa API-leverantörer:
+*   **Väder-API (WeatherAPI):** Hämtas först för att avgöra kontext (t.ex. om det regnar eller är soligt).
+*   **Aktivitets-API (Geoapify):**
+    *   *Geocoding:* Först används `flatMap` i WebFlux för att anropa Geocoding API:et och asynkront översätta stadsnamnet till faktiska koordinater (Longitud/Latitud).
+    *   *Places:* Därefter används koordinaterna för att hämta intressepunkter baserat på det aktuella vädret (t.ex. "museum" om det regnar, "park" om det är soligt) inom en viss radie.
+    *   *Autentisering:* Demonstrerar både Bearer Token (för betygskrav) och API Key i URL.
 
 Alla anrop görs **asynkront och icke-blockerande** med hjälp av Spring WebFlux `WebClient`.
 
@@ -39,6 +42,12 @@ Eftersom nätverk är opålitliga och externa API:er kan gå ner, implementerar 
 *   **Fallback-strategier:**
     *   Om *Väder-API:et* misslyckas, fångas felet internt och vi returnerar en standardväderlek (t.ex. "Soligt") för att ändå kunna fortsätta och söka aktiviteter.
     *   Om *Aktivitets-API:et* misslyckas, har vi en Fallback-metod som returnerar en hårdkodad "räddningslista" med pålitliga standardaktiviteter. På så sätt får användaren **alltid** ett svar och systemet kraschar aldrig helt.
+
+### 4. Användargränssnitt (Frontend)
+Projektet inkluderar en responsiv och vacker Single-Page Application (SPA) byggd helt utan tunga ramverk (Vanilla JS, HTML, CSS):
+*   **Glassmorphism-design:** Modernt gränssnitt med halvgenomskinliga kort och dynamiska CSS-animationer.
+*   **Smarta Notiser (Toasts):** Ett skräddarsytt system för att informera användaren snyggt och elegant när backend-systemet tvingas använda Fallback-data (vid API-bortfall).
+*   **Sömlös Integration:** Frontend använder Fetch API för att kommunicera med backend och uppdatera väder/aktiviteter dynamiskt utan sidomladdningar.
 
 ## Bygg & Kör
 Projektet använder **Java 21**, **Spring Boot 3.2+**, och **Resilience4j**.

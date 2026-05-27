@@ -8,11 +8,11 @@ spring:
 # STEG 2 & 3: Konfiguration för externa API:er
 api:
   weather:
-    base-url: "http://api.weatherapi.com/v1"
-    key: "YOUR_WEATHER_API_KEY_HERE"
+    base-url: "https://api.weatherapi.com/v1"
+    key: "a4c0f7f9d0dd49ec843221244262705"
   activity:
     base-url: "https://api.geoapify.com/v2"
-    key: "YOUR_GEOAPIFY_API_KEY_HERE"
+    key: "5bf67dd8dfc64202b622eb2f8c34751a"
 
 # STEG 4: Resiliens och Feltolerans
 resilience4j:
