@@ -59,3 +59,28 @@ Projektet använder **Java 21**, **Spring Boot 3.2+**, och **Resilience4j**.
 # Kör applikationen
 ./mvnw spring-boot:run
 ```
+
+## Så här testar du Circuit Breaker & Fallback
+För att demonstrera och testa feltoleransen (Resilience4j) manuellt för din lärare:
+
+### Alternativ 1: Felaktig API-nyckel (Snabbtest)
+1. Gå till `src/main/resources/application.yml` och modifiera en API-nyckel så den blir ogiltig (t.ex. ta bort sista bokstaven).
+2. Starta om servern och sök på en stad i användargränssnittet.
+3. Titta i **terminalen**: Du kommer se att systemet försöker anropa API:et 3 gånger i rad (detta är `@Retry` i aktion).
+4. Efter 3 misslyckanden öppnas kretsen (`Circuit Breaker OPEN`) och systemet fångar felet och returnerar Fallback-data.
+5. Titta i **webbläsaren**: Applikationen kraschar inte. Istället visas en gul varning (Toast) om att systemet använder reservdata.
+
+### Alternativ 2: Stresstest (Load Testing) på Mac / Terminal
+För att se hur Circuit Breaker skyddar servern under hård belastning kan du köra detta skript i en ny terminal (medan servern är igång och API-nyckeln är ogiltig/nätverket är nere):
+```bash
+for i in {1..20}
+do 
+  curl -s -o /dev/null -w "Status: %{http_code}\n" "http://localhost:8080/api/recommendations?location=Stockholm"
+done
+```
+* **Vad händer?** De första anropen tar tid på grund av `Retry`. När 50% har misslyckats slår Circuit Breaker om till `OPEN`. De resterande anropen avvisas omedelbart (på 1ms) och returnerar Fallback-data utan att belasta serverns CPU!
+
+### Alternativ 3: Live Övervakning med Spring Boot Actuator
+Du kan övervaka hälsan och statusen på dina Circuit Breakers i realtid (CLOSED, OPEN, HALF_OPEN) genom att besöka:
+👉 [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) i din webbläsare.
+
