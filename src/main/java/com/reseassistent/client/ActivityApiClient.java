@@ -2,6 +2,7 @@ package com.reseassistent.client;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.reseassistent.client.dto.ActivityApiResponse;
+import com.reseassistent.exception.CityNotFoundException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
@@ -64,7 +65,7 @@ public class ActivityApiClient {
                                 .bodyToMono(ActivityApiResponse.class);
                     } else {
                         // Om staden inte hittas triggar vi ett fel som CircuitBreaker fångar!
-                        return Mono.error(new RuntimeException("Geocoding misslyckades: Hittade inte staden."));
+                        return Mono.error(new CityNotFoundException(city));
                     }
                 });
     }
