@@ -1,4 +1,34 @@
+# === Build output ===
+target/
+
+# === IDE ===
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Maven ===
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# === Logs ===
+*.log
+
+# === Study/personal files ===
 STUDY_GUIDE_AR.md
 THE_DEFINITIVE_GUIDE.md
 phases.md
-target/
+test_fallback.sh
